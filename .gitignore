@@ -1,0 +1,20 @@
+# Python Internals 🐍
+__pycache__/
+*.pyc
+
+# Virtual Environment 🏗️
+mandarinSpeech/
+
+# Audio Files (Generated) 🔊
+*.wav
+*.mp3
+temp_gen.mp3
+target_audio.wav
+
+# Visualizations (Generated) 📉
+*.png
+pitch_contour.png
+dtw_path.png
+
+# Datasets and Miscellaneous 📂
+misc/
