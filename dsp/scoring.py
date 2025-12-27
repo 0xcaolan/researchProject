@@ -33,34 +33,34 @@ def normalize_pitch(pitch_series):
     return normalized
 
 def calculate_tone_score(user_pitch, target_pitch):
-    """
-    Aligns two pitch contours using DTW and calculates a similarity score.
-    Returns: score (0-100), detailed_path
-    """
-    # 1. Normalize both signals
+    # 1. Voice Activity Check (VAD)
+    user_voiced_frames = np.count_nonzero(user_pitch)
+    # Fixed typo here: 'taret' -> 'target'
+    target_voiced_frames = np.count_nonzero(target_pitch)
+
+    if user_voiced_frames < (target_voiced_frames * 0.3):
+        print("⚠️ No speech detected (or attempt too short)")
+        return 0.0, [], user_pitch, target_pitch
+
+    # 2. Normalize both signals
     user_norm = normalize_pitch(np.array(user_pitch))
     target_norm = normalize_pitch(np.array(target_pitch))
 
-    # 2. Dynamic Time Warping (DTW)
-    # dist: total distance between the curves
-    # path: list of tuples [(user_idx, target_idx), ...]
-    dist, path = fastdtw(user_norm, target_norm)
+    # 3. Dynamic Time Warping (DTW)
+    # We flatten to ensure 1D, and use lambda to avoid the SciPy shape error
+    u_input = user_norm.flatten()
+    t_input = target_norm.flatten()
+    
+    # Absolute difference is the standard 'distance' for 1D pitch
+    dist, path = fastdtw(u_input, t_input, dist=lambda x, y: np.abs(x - y))
 
-    # 3. Calculate Similarity Score
-    # Lower distance = Higher score.
-    # We need to map the distance to a 0-100 scale.
-    # A distance of 0 is a perfect match. 
-    # A distance of len(path) * 2 is a very bad match (arbitrary heuristic).
-    
-    max_error = len(path) * 2.0  # Tolerance threshold
-    raw_score = 100 * (1 - (dist / max_error))
-    
-    # Clamp score between 0 and 100
+    # 4. Calculate Similarity Score
+    avg_dist = dist / len(path)
+    # Heuristic: 1.5 is the distance threshold where score becomes 0
+    raw_score = 100 * (1 - (avg_dist / 0.8))
     final_score = max(0, min(100, raw_score))
     
-    return final_score, path, user_norm, target_norm
-
-# --- TEST BLOCK ---
+    return final_score, path, user_norm, target_norm# --- TEST BLOCK ---
 if __name__ == "__main__":
     # Simulate a "Teacher" saying Tone 4 (Falling)
     # Starts high (250Hz), goes low (150Hz)

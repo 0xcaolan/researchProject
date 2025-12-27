@@ -44,7 +44,7 @@ def apply_comprehensive_sandhi(pinyin_list, chars):
 
     return new_list
 
-def generate_mock_lesson(text, filename="target_audio.wav"):
+def generate_reference_audio(text, filename="target_audio.wav"):
     # 1. Get raw pinyin
     raw_pinyin_objects = pinyin(text, style=Style.TONE3, neutral_tone_with_five=True)
     raw_pinyin_list = [item[0] for item in raw_pinyin_objects]
@@ -75,5 +75,5 @@ def generate_mock_lesson(text, filename="target_audio.wav"):
 # --- TEST IT ---
 # Try a complex phrase: "Buy one" (Mai3 Yi1) -> Yi changes
 # Try "Is not" (Bu4 Shi4) -> Bu changes
-data = generate_mock_lesson("你好不客气") 
+data = generate_reference_audio("你好不客气") 
 print(json.dumps(data, indent=2, ensure_ascii=False))
