@@ -1,20 +1,40 @@
 # Python Internals 🐍
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
 
 # Virtual Environment 🏗️
 mandarinSpeech/
+venv/
+.venv/
+env/
 
 # Audio Files (Generated) 🔊
+# Ignore all wav/mp3 but keep the directory if needed
 *.wav
 *.mp3
 temp_gen.mp3
 target_audio.wav
+student_attempt.wav
+teacher_ref.wav
 
 # Visualizations (Generated) 📉
 *.png
 pitch_contour.png
 dtw_path.png
+segmentation_debug.png
+tone_comparison.png
 
-# Datasets and Miscellaneous 📂
+# IDEs and OS 📂
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large Datasets (Preparation for AISHELL)
+data/AISHELL/
+*.zip
+*.tar.gz
+
 misc/
